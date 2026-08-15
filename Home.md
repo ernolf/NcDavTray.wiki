@@ -32,7 +32,7 @@ Windows keeps **one login per server identity**, and NcDavTray can present at mo
 
 | Page | What it answers |
 |---|---|
-| **[[File locking]]** | Why Office locking works here and not with the Desktop Client, and what `files_lock` adds |
+| **[[File locking]]** | Where the lock comes from, why a sync folder does not produce one, and what `files_lock` adds |
 | **[[WebClient service]]** | The Windows WebDAV redirector: limits, timeouts, and the tuning tab |
 | **[[WebDAV cache]]** | What the redirector caches, how to watch it and how to clear it |
 | **[[Updates]]** | The update check, what it does and does not do, and how to update by hand |
