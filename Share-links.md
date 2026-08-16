@@ -35,7 +35,7 @@ Two things are read: the **server** and the **token**, which is the segment afte
 
 ## 🔒 Passwords
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/dialog-add-share-password.png" alt="A password-protected share link asking for its password" width="500">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/dialog-add-share-password.png" alt="A password-protected share link asking for its password" width="520">
 
 A protected share asks for its password when the mount connects, and keeps it for that mount alone. This is different from an account mount, whose password belongs to the server/user pair and is shared by every mount of that pair — a share token is handed out once and used once, so there is no pair to share anything with.
 
