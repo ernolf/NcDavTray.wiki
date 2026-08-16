@@ -53,9 +53,11 @@ A protected share asks for its password when the mount connects, and keeps it fo
 
 This one is worth knowing about, because the share works perfectly in a browser and still cannot be mounted. Whether a server hands out public shares over WebDAV is an **administrator setting on that server** — no client can work around it.
 
-The option is on the server's *Administration → Sharing* page and reads:
+The option is on the server's *Administration → Sharing* page, in the **Federated Cloud Sharing** section, and reads:
 
 > Allow people on this server to send shares to other servers (this option also allows WebDAV access to public shares)
+
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/nextcloud-sharing-option.png" alt="The Federated Cloud Sharing section of a Nextcloud server's Sharing settings" width="760">
 
 While that is off, no share on that server can be connected as a drive. NcDavTray offers the full explanation and a direct link to the page when it runs into this, so you can forward it to whoever sent you the share.
 

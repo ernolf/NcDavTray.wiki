@@ -65,7 +65,9 @@ flowchart TD
 
 Then the tray icon appears, still without a mount. From here, continue with **[[Mounts]]**.
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/tray-needs-setup.png" alt="The tray icon right after installing, with nothing configured yet" width="300">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/tray-first-start.png" alt="The tray icon right after installing, with nothing configured yet" width="440">
+
+<sub>Taken on a German system. The balloon reads *No shares configured yet.*</sub>
 
 > [!IMPORTANT]
 > After the installed mode is set up, the unpacked folder you ran the installer from has done its job and can be deleted. The installer leaves it on purpose before it finishes, so nothing holds the folder open.
