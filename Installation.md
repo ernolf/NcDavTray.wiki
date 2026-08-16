@@ -18,7 +18,7 @@ A recent Windows, and nothing else:
 
 | | |
 |---|---|
-| **Windows 10, 11 or Windows Server** | with **Windows PowerShell 5.1** — part of Windows, nothing to install. The launcher starts it in STA mode for you. On Windows Server the *WebDAV Redirector* feature has to be added first, see [[Windows Server]] |
+| **Windows 10, 11 or Windows Server** | with **Windows PowerShell 5.1** — part of Windows, nothing to install. On Windows Server the *WebDAV Redirector* feature has to be added first, see [[Windows Server]] |
 | **WebClient service** | the Windows WebDAV mini-redirector, startup type *Manual* or *Automatic*. See [[WebClient service]] if it is disabled |
 
 Both are parts of Windows itself. Nothing has to be downloaded for them, and at worst a setting has to be changed.

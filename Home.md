@@ -2,7 +2,7 @@
 
 # NcDavTray
 
-Map your Nextcloud to a real Windows drive letter and keep it healthy. NcDavTray is a small tray application written in **Windows PowerShell 5.1 + WinForms**, with a little embedded C# for DPI awareness and shell notifications. It needs no administrator rights for its normal work, no runtime, and nothing installed system-wide.
+Map your Nextcloud to a real Windows drive letter and keep it healthy. NcDavTray is a small tray application written in **Windows PowerShell 5.1 + WinForms**, with a little embedded C# for the shell notifications. It needs no administrator rights for its normal work, no runtime, and nothing installed system-wide.
 
 > [!TIP]
 > **TL;DR** — Download the release ZIP, run `Installer.cmd`, pick *Installed* or *Portable*. Add a mount from the tray: either a **Nextcloud account** (server, user, app password) or a **public share link**. NcDavTray maps it to a drive letter, gives it an Explorer label and icon, and remounts it whenever the server comes back. Several mounts run side by side — see [[Server identities]] for the one Windows limit that matters.
