@@ -15,6 +15,10 @@
 - [[File locking]]
 - [[Languages]]
 
+**When something is wrong**
+
+- [[Troubleshooting]]
+
 **Windows internals**
 
 - [[WebClient service]]

@@ -32,6 +32,7 @@ Windows keeps **one login per server identity**, and NcDavTray can present at mo
 
 | Page | What it answers |
 |---|---|
+| **[[Troubleshooting]]** | What the error numbers mean, what is not an error at all, and how to collect a report |
 | **[[File locking]]** | Where the lock comes from, why a sync folder does not produce one, and what `files_lock` adds |
 | **[[WebClient service]]** | The Windows WebDAV redirector: limits, timeouts, and the tuning tab |
 | **[[WebDAV cache]]** | What the redirector caches, how to watch it and how to clear it |
@@ -49,4 +50,4 @@ Version 2 changed the configuration model: a single account became a **list of m
 
 ## 🤝 Getting help
 
-Something broken, something unclear, or an idea? Open an [issue](https://github.com/ernolf/NcDavTray/issues). If it is a mounting problem, the diagnostics script in `tools/diagnostics/` collects the relevant Windows state in one file — attach its output and the answer will come much faster.
+Something broken, something unclear, or an idea? **[[Troubleshooting]]** covers the error numbers and the states that only look like errors. If that does not settle it, open an [issue](https://github.com/ernolf/NcDavTray/issues) with the output of the diagnostics script — the answer will come much faster.

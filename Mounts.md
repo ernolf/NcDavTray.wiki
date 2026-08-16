@@ -82,7 +82,7 @@ The share list, the balloon and the tray tooltip all use the same words:
 | **Disconnected** | you disconnected it — no automatic reconnect |
 | **Offline** | the server did not answer; NcDavTray keeps trying |
 | **Maintenance** | the server answered, and said it is in maintenance mode |
-| **Mapping failed** | Windows refused the mapping |
+| **Mapping failed** | Windows refused the mapping, with a number saying why — see [[Troubleshooting]] |
 | **No drive letter** | the mount has no usable letter configured |
 | **Waiting for a free connection slot** | blocked by another mount's login — see [[Server identities]] |
 
