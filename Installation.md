@@ -14,12 +14,23 @@ NcDavTray ships as a ZIP with no setup program, no service and no system-wide co
 
 ## ✅ What you need
 
+A recent Windows, and nothing else:
+
 | | |
 |---|---|
-| **Windows 10 or 11** | with **Windows PowerShell 5.1** — part of Windows, nothing to install. The launcher starts it in STA mode for you |
+| **Windows 10, 11 or Windows Server** | with **Windows PowerShell 5.1** — part of Windows, nothing to install. The launcher starts it in STA mode for you. On Windows Server the *WebDAV Redirector* feature has to be added first, see [[Windows Server]] |
 | **WebClient service** | the Windows WebDAV mini-redirector, startup type *Manual* or *Automatic*. See [[WebClient service]] if it is disabled |
-| **A Nextcloud over HTTPS** | plain HTTP is not supported, and neither is a non-standard port |
-| **An app password** | for an account mount. Create it in Nextcloud under *Profile → Security*. Your login password will not do |
+
+Both are parts of Windows itself. Nothing has to be downloaded for them, and at worst a setting has to be changed.
+
+What you want to mount decides the rest:
+
+| | |
+|---|---|
+| **A public share link** | the pasted `/s/<token>` link and nothing more. No account of yours is involved; if the link is password-protected you are asked for that password when it connects |
+| **A Nextcloud account** | server, user name, and an **app password** created in Nextcloud under *Profile → Security*. Your login password will not do |
+
+Either way the server has to answer over **HTTPS** on the standard port — plain HTTP is not supported, and neither is a non-standard port.
 
 Administrator rights are needed for exactly two optional things: changing the WebClient service or its tuning values, and running the cache watcher. Everything else runs as your normal user.
 
