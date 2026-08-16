@@ -34,6 +34,10 @@
 
 - [[Build from source]]
 
+**Reference**
+
+- [[Glossary]]
+
 **NcDavTray 1.x**
 
 - [[NcDavTray 1.x]]
