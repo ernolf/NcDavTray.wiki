@@ -59,7 +59,7 @@ The option is on the server's *Administration → Sharing* page, in the **Federa
 
 <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/nextcloud-sharing-option.png" alt="The Federated Cloud Sharing section of a Nextcloud server's Sharing settings" width="760">
 
-While that is off, no share on that server can be connected as a drive. NcDavTray offers the full explanation and a direct link to the page when it runs into this, so you can forward it to whoever sent you the share.
+While that is off, no share on that server can be connected as a drive. NcDavTray says so when it runs into this, and its *More information* link leads here, so you can forward this page to whoever sent you the share.
 
 > [!IMPORTANT]
 > A share-link mount defaults to the **explicit-port server identity**, because it is usually added next to an account mapping of the same server. That is what lets an account and a share of the same Nextcloud be mounted at the same time — but it also means the two of them use up both identities that host has. See [[Server identities]].
