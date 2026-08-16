@@ -31,7 +31,7 @@ flowchart LR
 - Closing the file releases the lock.
 - An application that does not lock over WebDAV does not start doing so because of the drive. That is what `files_lock` is for.
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/office-locked.png" alt="Office reporting that the file is locked by another user" width="420">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/office-locked.png" alt="Office reporting that the file is locked by another user" width="520">
 
 ## 🔀 Network drive versus sync folder
 

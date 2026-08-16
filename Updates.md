@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 <p>
-  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-about.png" alt="About box with the update check" width="420">
+  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-about.png" alt="About box with the update check" width="400">
   &nbsp;
   <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/update-available.png" alt="A newer release is available" width="330">
 </p>

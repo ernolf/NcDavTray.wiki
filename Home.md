@@ -8,9 +8,9 @@ Map your Nextcloud to a real Windows drive letter and keep it healthy. NcDavTray
 > **TL;DR** — Download the release ZIP, run `Installer.cmd`, pick *Installed* or *Portable*. Add a mount from the tray: either a **Nextcloud account** (server, user, app password) or a **public share link**. NcDavTray maps it to a drive letter, gives it an Explorer label and icon, and remounts it whenever the server comes back. Several mounts run side by side — see [[Server identities]] for the one Windows limit that matters.
 
 <p>
-  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-shares.png" alt="Settings window, Shares tab, with several mounts" width="520">
+  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-shares.png" alt="Settings window, Shares tab, with several mounts" width="500">
   &nbsp;
-  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/explorer-drives.png" alt="Mapped drives in Explorer with custom icons and labels" width="210">
+  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/explorer-drives.png" alt="Mapped drives in Explorer with custom icons and labels" width="280">
 </p>
 
 ## 🚀 Where to go from here

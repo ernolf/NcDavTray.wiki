@@ -53,7 +53,11 @@ The icon draws the mount's drive letter on a badge. Both properties carry meanin
 
 The shape matching the kind is deliberate: a duplicate of an account *is* an account, reaches the same folders and is configured on the same page, so it has no business looking unlike the original.
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/tray-balloon.png" alt="Status balloon after a left-click" width="340">
+<p>
+  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/tray-balloon.png" alt="Status balloon after a left-click on a mount icon" width="440">
+  <br>
+  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/tray-balloon-overview.png" alt="Status balloon after a left-click on the application icon" width="500">
+</p>
 
 **Left-click** a mount icon for a balloon with server, drive, subpath and state. **Left-click the application icon** for the overview: one line per configured mount, disabled ones included. That overview is the reason the application icon is worth keeping — it is the only place that can answer *what is connected right now* regardless of what the mounts do with their own icons.
 

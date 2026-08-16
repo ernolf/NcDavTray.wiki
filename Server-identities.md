@@ -71,7 +71,7 @@ A mapping refused with 1219 is deliberately **not** reported as a failure. The m
 
 > **Waiting for a free connection slot**
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/status-blocked.png" alt="A mount showing Waiting for a free connection slot" width="560">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/status-blocked.png" alt="A mount showing Waiting for a free connection slot" width="395">
 
 NcDavTray keeps it in the list, keeps polling, and connects it the moment one of the two identities is given up — by a disconnect, an exit, or another mount going offline. You do not have to come back and press anything.
 

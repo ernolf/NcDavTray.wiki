@@ -37,7 +37,7 @@ flowchart TD
 
 So a fresh installation follows Windows, and the moment you pick a language yourself that choice is remembered and wins from then on.
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-language.png" alt="The language picker below the mount list" width="420">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-language.png" alt="The language picker below the mount list" width="560">
 
 The language belongs to the **installation**, not to a mount. It sits below the mount list in the settings window for exactly that reason.
 

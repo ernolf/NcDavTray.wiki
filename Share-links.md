@@ -14,7 +14,7 @@ Somebody sends you a Nextcloud link ending in `/s/…`. NcDavTray can turn that 
 
 Right-click the application icon → **Add share link…**, or use **Add ▾** in the *Shares* tab of the settings window. Paste the link as you received it — the scheme may be missing, that is handled — and press the check button. NcDavTray asks the server what is behind the link: whether it exists, whether it needs a password, and what it is called.
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/dialog-add-share.png" alt="Add share link dialog with a checked link" width="420">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/dialog-add-share.png" alt="The add share link dialog, before the link is checked" width="440">
 
 If the server does not answer at all you are told so and can add the share anyway; whether it connects then shows on the first attempt.
 
@@ -35,7 +35,7 @@ Two things are read: the **server** and the **token**, which is the segment afte
 
 ## 🔒 Passwords
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/dialog-add-share-password.png" alt="A password-protected share link asking for its password" width="420">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/dialog-add-share-password.png" alt="A password-protected share link asking for its password" width="500">
 
 A protected share asks for its password when the mount connects, and keeps it for that mount alone. This is different from an account mount, whose password belongs to the server/user pair and is shared by every mount of that pair — a share token is handed out once and used once, so there is no pair to share anything with.
 

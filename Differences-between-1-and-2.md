@@ -30,7 +30,7 @@ flowchart TB
 
 In 1.x each instance had exactly one server, one user, one drive letter — the settings dialog had those fields at the top and that was the account. To get a second drive you started a second, portable copy of the whole program.
 
-<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-shares.png" alt="The Shares tab that replaced the single account" width="560">
+<img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-shares-list.png" alt="The Shares tab that replaced the single account" width="560">
 
 In 2.x the settings dialog opens on a **Shares** tab holding a **list** of mounts. Each entry has its own server, kind, drive letter and label, and each can be enabled or disabled without deleting it. One tray icon manages them all, with an optional icon per mount.
 
