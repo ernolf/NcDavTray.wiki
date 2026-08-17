@@ -100,4 +100,4 @@ Re-enable it in the **Shares** tab. It will not come back on its own.
 Use **Duplicate…** when you want the same account under two letters, for instance the root on `Z:` and one project folder on `Y:`. The clone starts as a copy and you change what should differ.
 
 > [!WARNING]
-> This is exactly where Windows gets in the way. It keeps **one login per server identity**, and NcDavTray can offer at most two identities per host. A third mount against the same server sits in *Waiting for a free connection slot* rather than connecting. **[[Server identities]]** explains what counts as an identity, why two mounts can share one, and what to do when you need more.
+> This is exactly where Windows gets in the way. It keeps **one login per server identity**, and NcDavTray can offer at most two identities per host. A third *login* against the same server sits in *Waiting for a free connection slot* rather than connecting — mounts that sign in the same way share one place, and share links without a password all sign in the same way. **[[Server identities]]** explains what counts as an identity, which mounts share one, and what to do when you need more.

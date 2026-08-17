@@ -23,10 +23,10 @@ Map your Nextcloud to a real Windows drive letter and keep it healthy. NcDavTray
 
 ## ⚠️ The one thing to read early
 
-Windows keeps **one login per server identity**, and NcDavTray can present at most two identities per host. That is a Windows limit, not an application one, and it is the single most common surprise when setting up more than two mounts against the same Nextcloud.
+Windows keeps **one login per server identity**, and NcDavTray can present at most two identities per host. That is a Windows limit, not an application one, and it is the single most common surprise when setting up more than two logins against the same Nextcloud. What counts is the login, not the mount: share links without a password all sign in the same way and share one place between them.
 
 > [!IMPORTANT]
-> If you plan more than two mounts on the same server, read **[[Server identities]]** before you configure them. It explains what Windows counts, why error **1219** appears, and which combinations work.
+> If you plan more than two logins on the same server, read **[[Server identities]]** before you configure them. It explains what Windows counts, why error **1219** appears, and which combinations work.
 
 ## 📚 Everything else
 

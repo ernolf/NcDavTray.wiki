@@ -1,9 +1,9 @@
 # 🔑 Server identities
 
-This page explains the one hard limit you will meet when you set up more than two mounts against the same Nextcloud, and why it is not something NcDavTray can simply fix.
+This page explains the one hard limit you will meet when you set up more than two logins against the same Nextcloud, and why it is not something NcDavTray can simply fix.
 
 > [!TIP]
-> **TL;DR** — Windows keeps **one login per server identity**, and a host offers exactly two: `host@ssl` and `host@ssl@443`. So per Nextcloud server you get **two different logins** at a time. Mounts that use the *same* login can share one identity and there is no limit on those. A mount that needs a *third* different login reports **Waiting for a free connection slot** (Windows error **1219**) and connects by itself as soon as a slot frees up.
+> **TL;DR** — Windows keeps **one login per server identity**, and a host offers exactly two: `host@ssl` and `host@ssl@443`. So per Nextcloud server you get **two different logins** at a time. Mounts that use the *same* login can share one identity and there is no limit on those — and **every share link without a password uses the same login**, so any number of them fit into one place. A mount that needs a *third* different login reports **Waiting for a free connection slot** (Windows error **1219**) and connects by itself as soon as a slot frees up.
 
 - [What Windows actually counts](#-what-windows-actually-counts)
 - [The two identities per host](#-the-two-identities-per-host)
@@ -46,13 +46,23 @@ Two mounts ride on the same identity when **all four** of these match:
 1. the same host,
 2. the same identity form (plain or explicit-port),
 3. the same kind (account or share),
-4. the same identity — the user name for an account, the token for a share.
+4. the same **login name** — which is not the same thing as the same target.
 
-Those four together decide the login and the password. Anything less than all four is a different connection.
+The fourth one is where it gets interesting, because the login name is not what you would guess from the mount:
+
+| Mount | Signs in as | With |
+|---|---|---|
+| Account | your user ID | the app password |
+| Share link **without** a password | `anonymous` | nothing |
+| Share link **with** a password | the share token | the share password |
+
+A share link without a password carries its token **in the path**, not in the login. Every one of them on a host therefore presents exactly the same credentials, and all of them together take **one** place — however many there are. A password-protected link takes a different route: it goes over the legacy endpoint, where the token *is* the login name, and that makes it a login of its own, exactly like an account.
+
+So the two places per host are taken by *logins that carry a password* — an account or a protected link — plus, as one single place, *all* the password-free links together.
 
 ```mermaid
 flowchart TD
-    A[New mount wants to connect] --> B{"Is a connection up<br>with the same host, form,<br>kind and identity?"}
+    A[New mount wants to connect] --> B{"Is a connection up<br>with the same host, form,<br>kind and login name?"}
     B -- yes --> C["Join it<br>no new identity needed"]
     B -- no --> D{"Is one of the two<br>identities still free?"}
     D -- yes --> E[Take it and connect]
@@ -60,7 +70,7 @@ flowchart TD
     F -.-> |"a slot frees up"| E
 ```
 
-So *the same account under three drive letters* is no problem at all — one login, three drives. *Three different accounts on one server* is a problem, and no arrangement of settings solves it.
+So *the same account under three drive letters* is no problem at all — one login, three drives. Neither is *one account plus five password-free share links* — that is two logins. *Three different accounts on one server*, or an account plus two protected links, is a problem, and no arrangement of settings solves it.
 
 > [!IMPORTANT]
 > What counts is what **Windows** has on record, not what NcDavTray has configured. A drive mapped by another program, by `net use`, or by a portable copy of NcDavTray running beside the installed one takes an identity just the same. So does a connection made *without* a drive letter — it holds the login and simply has no letter to show for it.
@@ -75,16 +85,18 @@ A mapping refused with 1219 is deliberately **not** reported as a failure. The m
 
 NcDavTray keeps it in the list, keeps polling, and connects it the moment one of the two identities is given up — by a disconnect, an exit, or another mount going offline. You do not have to come back and press anything.
 
-> [!WARNING]
-> The check happens when the mapping is attempted, which is *after* you saved the mount. So you can configure a third login against one server and only find out at connect time. That is a rough edge that is known and not yet solved — a warning while you are still editing would be the right place for it.
+> [!NOTE]
+> NcDavTray does say something before that, but only when you **save** a mount, not while you are still editing it: if both places on the host are taken and the new mount cannot join either of them, it says so and asks whether to add it anyway. Adding it is usually the right answer — the entry stays in the list and connects on its own once a place frees up. A warning while the mount is still being edited would be the better place for it, and that is not built yet.
 
 ## 🧰 Working within the limit
 
 | Situation | What works |
 |---|---|
 | One account, many folders | one identity, any number of drive letters — use **Duplicate…** and change the subfolder |
-| One account **plus** one public share link on the same server | fits exactly: the account takes one identity, the share the other |
-| Two different accounts on one server | fits exactly — but nothing else on that host will connect |
-| Three or more different logins on one server | does not fit. Disable the ones you do not need right now, or reach the extra folders as subfolders of an account you already have |
+| One account **plus** any number of share links **without** a password | fits: the account takes one place, all the links together take the other |
+| One password-protected share link plus any number without a password | fits, for the same reason — the protected one is a login of its own |
+| One account plus one password-protected share link | fits exactly — both places taken, nothing else on that host connects, password-free links included |
+| Two different accounts on one server | fits exactly — same situation |
+| Three or more logins that each carry a password | does not fit. Disable the ones you do not need right now, or reach the extra folders as subfolders of an account you already have |
 
 The most common way out is the last one: much of what looks like it needs a second account is reachable as a subfolder — including anything shared *with* you, which appears inside your own account rather than needing its own login.
