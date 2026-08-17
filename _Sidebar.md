@@ -18,6 +18,8 @@
 **When something is wrong**
 
 - [[Troubleshooting]]
+- [[Speed and large files]]
+- [[Diagnostics report]]
 
 **Windows internals**
 

@@ -66,19 +66,15 @@ The server answered, but the redirector could not make a WebDAV session out of w
 | The application icon says **needs setup (service deactivated)** | the WebClient service is disabled and cannot start on demand, so no WebDAV drive works. See [[WebClient service]] |
 | *Drive {letter} is already in use* while adding a mount | another mount or another program holds that letter. Pick a different one |
 | A share link is refused with a message rather than a number | the server, the link or the password. The messages are listed on [[Share links]] |
-| Large files fail, or a big folder behaves erratically in Explorer | redirector limits, not NcDavTray. See [[WebClient service]] |
+| Large files fail, or a big folder behaves erratically in Explorer | redirector limits, not NcDavTray. See [[Speed and large files]] |
+| A drive works but feels slow with big files | the difference between a drive and a synced folder. See [[Speed and large files]] |
 | A mount shows **No drive letter** | the entry has no usable letter configured. Edit it in the *Shares* tab |
 
 ## 📋 Collecting a diagnostics report
 
-The repository ships a script that writes the relevant Windows state into one text file: `tools/diagnostics/`.
-
-1. Copy `NcDavTray_diag.ps1` and `Run_NcDavTray_diag.cmd` into any folder on the affected machine.
-2. Leave NcDavTray running as you normally use it, if you can.
-3. Start `Run_NcDavTray_diag.cmd` and answer the prompts: the profile, installed or portable, and whether to include UI/DPI and reachability information.
-4. It writes `NcDavTray_diag_<date>_<time>.txt` next to the scripts.
+The repository ships a script that writes the relevant Windows state into one text file: copy `NcDavTray_diag.ps1` and `Run_NcDavTray_diag.cmd` from `tools/diagnostics/` onto the affected machine, start the `.cmd` and answer the prompts. It writes `NcDavTray_diag_<date>_<time>.txt` next to itself, and paste the full file into the [issue](https://github.com/ernolf/NcDavTray/issues) inside a fenced code block.
 
 > [!IMPORTANT]
-> For a report you are going to post publicly, pick the profile **Public issue / GitHub**. It anonymises host names, user names and mount labels for you. The other profile keeps them, which is what you want when you are only reading it yourself.
+> For a report you are going to post publicly, pick the profile **Public issue / GitHub**. It replaces host names, user names, labels and folder names with placeholders. The other profile keeps them, which is what you want when you are only reading it yourself.
 
-Paste the full file into the [issue](https://github.com/ernolf/NcDavTray/issues) inside a fenced code block. A report answers in one go what a conversation otherwise needs a dozen questions for.
+[[Diagnostics report]] describes what each section of the file means, what is masked, and what never reaches the report at all.
