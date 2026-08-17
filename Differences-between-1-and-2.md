@@ -3,7 +3,7 @@
 NcDavTray 1.x was one drive per running instance. NcDavTray 2.x is one instance that holds as many drives as you like — and it can mount public share links, which 1.x could not do at all.
 
 > [!TIP]
-> **TL;DR** — In 1.x, "several drives" meant several copies of the program running side by side. In 2.x there is **one** program with a mount list. Public **share links** are new, the **update check** is new, and the whole project is now built and tested by CI. Your existing configuration is taken over automatically on first start — including the password.
+> **TL;DR** — In 1.x, "several drives" meant several copies of the program running side by side. In 2.x there is **one** program with a mount list. Public **share links** are new, the **browser login** that fetches the app password is new, the **update check** is new, and the whole project is now built and tested by CI. Your existing configuration is taken over automatically on first start — including the password.
 
 - [The one big change](#-the-one-big-change)
 - [Feature by feature](#-feature-by-feature)
@@ -41,6 +41,7 @@ In 2.x the settings dialog opens on a **Shares** tab holding a **list** of mount
 | Drives per instance | 1 | as many as you have letters |
 | Public **share links** | ❌ | ✅ — see [[Share links]] |
 | Password-protected share links | ❌ | ✅ |
+| App password fetched by the browser | ❌ — typed in by hand | ✅ — Login Flow v2, see [[Accounts and app passwords]] |
 | Per-mount tray icons | ❌ | ✅, switchable off |
 | Enable / disable a mount without deleting it | ❌ | ✅ |
 | Warning about the Windows two-identity limit | ❌ | ✅ — see [[Server identities]] |

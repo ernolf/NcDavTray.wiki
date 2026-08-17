@@ -6,6 +6,7 @@
 
 - [[Installation]]
 - [[Your first mount|Mounts]]
+- [[Accounts and app passwords]]
 - [[The tray]]
 
 **Using it**

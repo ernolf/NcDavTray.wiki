@@ -28,7 +28,7 @@ What you want to mount decides the rest:
 | | |
 |---|---|
 | **A public share link** | the pasted `/s/<token>` link and nothing more. No account of yours is involved; if the link is password-protected you are asked for that password when it connects |
-| **A Nextcloud account** | server, user name, and an **app password** created in Nextcloud under *Profile → Security*. Your login password will not do |
+| **A Nextcloud account** | the server, and a login. **Log in with browser** fetches the user name and an **app password** from it; both can also be entered by hand. Your login password will not do — see [[Accounts and app passwords]] |
 
 Either way the server has to answer over **HTTPS** on the standard port — plain HTTP is not supported, and neither is a non-standard port.
 

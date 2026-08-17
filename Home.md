@@ -5,7 +5,7 @@
 Map your Nextcloud to a real Windows drive letter and keep it healthy. NcDavTray is a small tray application written in **Windows PowerShell 5.1 + WinForms**, with a little embedded C# for the shell notifications. It needs no administrator rights for its normal work, no runtime, and nothing installed system-wide.
 
 > [!TIP]
-> **TL;DR** — Download the release ZIP, run `Installer.cmd`, pick *Installed* or *Portable*. Add a mount from the tray: either a **Nextcloud account** (server, user, app password) or a **public share link**. NcDavTray maps it to a drive letter, gives it an Explorer label and icon, and remounts it whenever the server comes back. Several mounts run side by side — see [[Server identities]] for the one Windows limit that matters.
+> **TL;DR** — Download the release ZIP, run `Installer.cmd`, pick *Installed* or *Portable*. Add a mount from the tray: either a **Nextcloud account** — enter the server and let the [[browser fetch the app password|Accounts and app passwords]] — or a **public share link**. NcDavTray maps it to a drive letter, gives it an Explorer label and icon, and remounts it whenever the server comes back. Several mounts run side by side — see [[Server identities]] for the one Windows limit that matters.
 
 <p>
   <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/settings-shares.png" alt="Settings window, Shares tab, with several mounts" width="500">
@@ -17,7 +17,7 @@ Map your Nextcloud to a real Windows drive letter and keep it healthy. NcDavTray
 
 **Installing it** — **[[Installation]]** covers both modes, the requirements, and how updates and uninstall work.
 
-**Setting it up** — **[[Mounts]]** is the central page: what a mount is, the two kinds, drive letters, labels, subfolders, and how to enable or disable one without deleting it. **[[Share links]]** goes into public links specifically.
+**Setting it up** — **[[Mounts]]** is the central page: what a mount is, the two kinds, drive letters, labels, subfolders, and how to enable or disable one without deleting it. **[[Accounts and app passwords]]** covers the account side of it — the browser login, what it is good for, and why the passwords it makes have to be looked after. **[[Share links]]** goes into public links specifically.
 
 **Understanding what you see** — **[[The tray]]** explains the manager icon, the per-mount icons, what their shapes and colours mean, and every menu entry.
 

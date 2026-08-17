@@ -16,7 +16,7 @@ A **mount** is one drive letter pointing at one place in Nextcloud. NcDavTray ke
 
 ```mermaid
 flowchart LR
-    A[Add ▾] --> B["Add account…<br>server + user + app password"]
+    A[Add ▾] --> B["Add account…<br>server, then the browser login"]
     A --> C["Add share link…<br>a pasted /s/token link"]
     B --> D["Kind: account<br>round tray badge"]
     C --> E["Kind: share<br>square tray badge"]
@@ -24,7 +24,7 @@ flowchart LR
     E --> F
 ```
 
-**An account mount** is your Nextcloud account: server, user name and an app password. It reaches everything that account can reach, and you can point it at any subfolder.
+**An account mount** is your Nextcloud account: server, user name and an app password. It reaches everything that account can reach, and you can point it at any subfolder. You enter the server, and **Log in with browser** brings the other two back from it — [[Accounts and app passwords]] is the page for that half of it.
 
 **A share link mount** is a public link somebody sent you — the kind that ends in `/s/<token>`. No account, no password of yours; if the link is password-protected you are asked for that password when it connects. Only `https` on the standard port is accepted, because that is all a mount's server field can express.
 
@@ -40,7 +40,7 @@ The **Shares** tab of the settings window is the one place where the whole confi
 | **Add ▾** | opens the menu with *Add account…* and *Add share link…* |
 | **Edit…** | changes an existing mount |
 | **Duplicate…** | clones a mount — same target, new drive letter |
-| **Remove** | deletes the mount from the list |
+| **Remove** | deletes the mount from the list. Removing the last one of an account also offers to withdraw its app password on the server |
 | **Connect** / **Disconnect** | maps or unmaps the selected mount |
 | **Open** | opens the mapped drive in Explorer |
 
@@ -55,8 +55,8 @@ Below the list sit the settings that belong to the installation rather than to a
 | Field | Meaning |
 |---|---|
 | **Server** | host name only, e.g. `cloud.example.com` — no scheme, no port, always HTTPS |
-| **User** *(account)* | your Nextcloud user ID |
-| **App password** *(account)* | created in Nextcloud under *Profile → Security*. Used for WebDAV only |
+| **User** *(account)* | your Nextcloud user ID — the browser login brings it back with the password |
+| **App password** *(account)* | fetched by the browser login, or created by hand under *Settings → Security → Devices & sessions*. See [[Accounts and app passwords]] |
 | **Token** *(share)* | taken from the pasted link automatically |
 | **Subfolder** | optional; pick it with the built-in folder browser instead of typing it |
 | **Drive letter** | the next free one is preselected |

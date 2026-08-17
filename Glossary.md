@@ -3,12 +3,12 @@
 Every page here tries to explain its own terms where it uses them. This one collects them in one place, for when a word turns up and you would rather look it up than read the page it belongs to. Where a term has a page of its own, the entry links to it.
 
 > [!TIP]
-> **TL;DR** — Five words carry most of it. **WebDAV** is the protocol that turns a web server into a file store. The **WebClient** service is the Windows side of it. A **mount** is one drive letter pointing at one place in Nextcloud. A **server identity** is how Windows tells two logins to the same host apart. An **app password** is what you give NcDavTray instead of your Nextcloud login password.
+> **TL;DR** — A handful of words carry most of it. **WebDAV** is the protocol that turns a web server into a file store. The **WebClient** service is the Windows side of it. A **mount** is one drive letter pointing at one place in Nextcloud. A **server identity** is how Windows tells two logins to the same host apart. An **app password** is what you give NcDavTray instead of your Nextcloud login password, and **Login Flow v2** is how the browser fetches one for you.
 
 | Term | What it means |
 |---|---|
 | **AES-256-CBC** | the encryption used for the password file in portable mode. The key comes from your passphrase, not from Windows, which is what lets a portable copy travel. See [[Security and privacy]] |
-| **App password** | a password Nextcloud generates for one application, under *Profile → Security*. It can be revoked on its own, and your login password stays out of the picture |
+| **App password** | a password Nextcloud generates for one application. It can be revoked on its own, and your login password stays out of the picture. **Log in with browser** fetches one without that password ever being typed into NcDavTray; by hand it is *Settings → Security → Devices & sessions*. See [[Accounts and app passwords]] |
 | **Balloon** | the small notification the tray icon pops up when something changes. See [[The tray]] |
 | **DPAPI** | *Data Protection API*, the Windows service that encrypts data for one user on one machine. Installed mode stores passwords through it, so a copied value is worthless to anybody else |
 | **DPI awareness** | a program telling Windows that it scales its own window contents. Without it, Windows scales the finished window instead, and text on a high-resolution display turns blurry. NcDavTray declares it in its first lines, asking for *per-monitor v2* and falling back to system-wide on older Windows, which is what keeps its windows, tray icons and status badges sharp when a laptop screen and an external monitor run at different scalings |
@@ -17,6 +17,7 @@ Every page here tries to explain its own terms where it uses them. This one coll
 | **`files_lock`** | the Nextcloud app that adds manual file locking on the server side. See [[File locking]] |
 | **HKCU** | `HKEY_CURRENT_USER`, the branch of the Windows registry belonging to the logged-in user. Installed mode keeps everything under `HKCU\Software\NcDavTray` |
 | **Installed mode** | the copy in `%LOCALAPPDATA%`, with its configuration in the registry and its passwords under DPAPI. See [[Installation]] |
+| **Login Flow v2** | the procedure the official Nextcloud clients use to obtain an app password, and what **Log in with browser** runs: the application asks the server for a login page of its own (`POST /index.php/login/v2`), you confirm it in a real browser, and the finished app password comes back to the application. See [[Accounts and app passwords]] |
 | **Maintenance mode** | a state a Nextcloud server can be put in, usually during an update: it answers, and says it is not serving. NcDavTray unmaps and waits rather than treating it as an error |
 | **Mapping** | connecting a network path to a drive letter, so Explorer and every application treat it as a drive |
 | **Mount** | one drive letter pointing at one place in Nextcloud, with everything that belongs to it: target, label, subfolder, status. See [[Mounts]] |

@@ -22,7 +22,9 @@ An account password belongs to the **server/user pair**, not to a single mount: 
 Passwords are never written in plain text and never passed on a command line. In portable mode they are decrypted into memory for the session and no further.
 
 > [!IMPORTANT]
-> Use a Nextcloud **app password**, created under *Profile → Security* — not your login password. An app password can be revoked on the server without changing anything else, and it cannot be used to log into the web interface.
+> Use a Nextcloud **app password**, not your login password. An app password can be revoked on the server without changing anything else, and it cannot be used to log into the web interface. **Log in with browser** produces one without your login password ever being typed into NcDavTray: the login happens on the server's own page, in a real browser, and only the finished token comes back. [[Accounts and app passwords]] covers it, and says why the passwords it leaves on the server have to be looked after.
+
+When the last mount of an account is removed, NcDavTray offers to withdraw its app password on the server as well — `DELETE /ocs/v2.php/core/apppassword`, authenticated with the very token being withdrawn. Forgetting a password here does not withdraw it there, which is why the question is asked.
 
 ## 🌐 Which hosts are contacted
 
@@ -30,6 +32,7 @@ NcDavTray connects to **your Nextcloud server** for:
 
 - the reachability and maintenance-mode check (`/status.php`),
 - the folder picker and its validation (the Nextcloud OCS API),
+- the browser login and the withdrawal of an app password (`/index.php/login/v2` and the OCS `apppassword` endpoint),
 - the server favicon and your avatar, used as the drive icon and in the interface,
 - the WebDAV operations that map and unmap the drive.
 

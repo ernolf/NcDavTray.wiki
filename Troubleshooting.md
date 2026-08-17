@@ -41,9 +41,9 @@ When Windows refuses to map the drive it returns a number, and NcDavTray shows i
 
 ### 🔑 The credentials group: 5, 1326, 1244
 
-The server was reached and turned the login down. For an **account mount** the usual cause is the wrong kind of password: an account mount needs an **app password** created in Nextcloud under *Profile → Security*, not the password you log in with. For a **share link** it is the share's own password, which is a different thing entirely — see [[Share links]].
+The server was reached and turned the login down. For an **account mount** the usual cause is the wrong kind of password: an account mount needs an **app password**, not the password you log in with — see [[Accounts and app passwords]]. A mount that already has one stored shows its password field rather than the two login buttons; **Clear** beside the field drops the stored password and brings the browser login back. For a **share link** it is the share's own password, which is a different thing entirely — see [[Share links]].
 
-An app password that was revoked on the server gives the same answer. Nextcloud lists every one of them with its last activity under *Profile → Security*, so a mount that worked until recently is quickest to check there.
+An app password that was revoked on the server gives the same answer. Nextcloud lists every one of them with its last activity under *Settings → Security → Devices & sessions*, so a mount that worked until recently is quickest to check there.
 
 ### 🌐 The reachability group: 53, 67
 
@@ -66,6 +66,9 @@ The server answered, but the redirector could not make a WebDAV session out of w
 | The application icon says **needs setup (service deactivated)** | the WebClient service is disabled and cannot start on demand, so no WebDAV drive works. See [[WebClient service]] |
 | *Drive {letter} is already in use* while adding a mount | another mount or another program holds that letter. Pick a different one |
 | A share link is refused with a message rather than a number | the server, the link or the password. The messages are listed on [[Share links]] |
+| *{server} did not start a browser login* | the address answered, but not with a login of its own. A mistyped host or something in front of the server that swallows the request. Enter the user name and an app password by hand instead — see [[Accounts and app passwords]] |
+| *The login was not confirmed in time* | the browser login waits twenty minutes for you to confirm it, and that has run out. Nothing is broken; start it again |
+| *The app password … could not be withdrawn* | removing the last mount of an account asked the server to withdraw its app password, and the server did not confirm it. The password is still valid and still listed under *Settings → Security → Devices & sessions*, where it can be deleted by hand |
 | Large files fail, or a big folder behaves erratically in Explorer | redirector limits, not NcDavTray. See [[Speed and large files]] |
 | A drive works but feels slow with big files | the difference between a drive and a synced folder. See [[Speed and large files]] |
 | A mount shows **No drive letter** | the entry has no usable letter configured. Edit it in the *Shares* tab |
