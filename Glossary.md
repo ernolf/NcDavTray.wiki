@@ -31,6 +31,7 @@ Every page here tries to explain its own terms where it uses them. This one coll
 | **Start trigger** | a condition that makes Windows start a service on demand instead of at boot. When one is configured for WebClient, startup type *Manual* is enough. See [[WebClient service]] |
 | **Token** | the random part at the end of a share link. It identifies the share, and it is all the mount stores of the link |
 | **Tray** | the notification area next to the clock, where NcDavTray lives. See [[The tray]] |
+| **UAC** | *User Account Control*, the Windows mechanism that lets a program run with ordinary rights until something explicitly asks for administrator rights, and then puts the consent prompt in front of it. The small shield on a button is the Windows convention for *this one will ask*: in NcDavTray it sits on *Apply changes*, *Start service* and *Restart service*, the three that reach beyond your own user account. Reading the current values needs nothing. See [[WebClient service]] |
 | **UNC path** | the `\\server\share` form Windows uses for network paths. A WebDAV one carries `@ssl`, as in `\\cloud.example.com@ssl\…` |
 | **Watchdog** | the loop that checks every mount, unmaps it when the server stops answering, and maps it again when the server is back. It is the reason the application exists |
 | **WebClient** | the Windows service that provides WebDAV drives. It is old, its defaults are conservative, and the *WebClient tuning* tab makes them visible. See [[WebClient service]] |
