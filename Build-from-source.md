@@ -153,7 +153,7 @@ This is also why some screenshots in [[Updates]] show a project link ending in `
 
 ## 🤝 Contributing
 
-- Branch off `v2`, name the branch `<type>/<short-description>`, open the pull request against `v2`.
+- Branch from `main` and name the branch `<your-github-username>/<type>/<short-description>`, with `<type>` from the Conventional Commits vocabulary — someone with the handle `octocat` fixing the folder picker would use `octocat/fix/folder-picker`. Open the pull request against `main`.
 - Run `make.cmd check` before pushing. It is the same thing CI will run, so a green run at home is a green run there.
 - One change per branch. A pull request that fixes two unrelated things is two pull requests.
 - Commits are signed off (DCO). New files need an SPDX header.
