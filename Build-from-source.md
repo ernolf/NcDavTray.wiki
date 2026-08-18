@@ -3,10 +3,11 @@
 You do not need to build anything to use NcDavTray — a release archive is ready to unpack. This page is for contributors and for anyone who would rather assemble the script themselves than trust a download.
 
 > [!TIP]
-> **TL;DR** — Clone the repository, run `make.cmd check`. That assembles `build\NcDavTray\NDT.ps1` from the sources and runs every static check CI runs. `make.cmd dist` additionally packs the release archive. No toolchain, no dependencies: Windows PowerShell 5.1 and git are the whole list.
+> **TL;DR** — Clone the repository, run `make.cmd check`. That assembles `build\NcDavTray\NDT.ps1` from the sources and runs every static check CI runs. `make.cmd dist` additionally packs the release archive. No toolchain, no dependencies: Windows PowerShell 5.1 and git are the whole list — only the changelog needs one more tool.
 
 - [What is in the repository](#-what-is-in-the-repository)
 - [The targets](#-the-targets)
+- [The changelog](#-the-changelog)
 - [How the build works](#-how-the-build-works)
 - [What the checks catch](#-what-the-checks-catch)
 - [Continuous integration](#-continuous-integration)
@@ -40,6 +41,7 @@ Everything goes through `make.cmd`, which hands over to `make.ps1`. `check` is t
 | `check` | build, then run the static checks over the result — **the default** |
 | `dist` | build, then pack `build\NcDavTray_v<version>.zip` |
 | `clean` | delete `build\` |
+| `changelog` | draft the `CHANGELOG.md` section for the current version — needs git-cliff, see below |
 | `i18n` | write `build\i18n-todo\`: per language the keys it is missing, with the English text as the value |
 | `i18n-merge` | read translated files from `-From <dir>` and write their values back into `i18n\` |
 | `i18n-normalize` | rewrite `i18n\` in canonical form, values unchanged |
@@ -52,6 +54,20 @@ make.cmd i18n-merge -From C:\path\to\translations
 ```
 
 CI runs these targets and nothing else — so what a release is built from is exactly what you can run at home.
+
+## 📝 The changelog
+
+`CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and `make.cmd changelog` drafts the section for the version in `meta\Version.ps1` from the commits since the last tag. It is the one target that needs something installed:
+
+```
+winget install orhun.git-cliff
+```
+
+`cliff.toml` holds the rules: `feat` becomes *Added*, `fix` becomes *Fixed*, `perf` becomes *Changed*, a breaking change goes to *Changed* whatever type carries it, and everything else — `build`, `ci`, `chore`, `docs`, `refactor`, `style`, `test` — is left out.
+
+What comes out is a draft, and it is meant to be edited before it is committed. Commit subjects are written for the people working on the program: they name modules, and they list every fix made along the way. A fix to code that did not exist in the last release fixed nothing anybody ever had, and belongs out of the section. What stays is what someone updating from the previous release can notice.
+
+The section is placed above the previous one, with its link reference; the header, the preamble and every hand-written section stay untouched, and a section that already exists is never written twice.
 
 ## ⚙️ How the build works
 
