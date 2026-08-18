@@ -10,6 +10,7 @@ There are two ways to get one, and the account window offers both.
 - [The browser login is an app password too](#-the-browser-login-is-an-app-password-too)
 - [Adding an account](#-adding-an-account)
 - [Log in with browser](#-log-in-with-browser)
+- [One account, one spelling](#-one-account-one-spelling)
 - [Log in with user ID and app password](#-log-in-with-user-id-and-app-password)
 - [Where the password ends up](#-where-the-password-ends-up)
 - [Looking after your app passwords](#-looking-after-your-app-passwords)
@@ -91,6 +92,37 @@ The server's answer contains two addresses: the page to open, and the endpoint t
 
 If the confirmation comes back naming a different address than the one you typed — a server that knows itself by another host name — you are asked whether to use the returned one. It is offered, not taken: the name the server prefers is not necessarily one this machine can reach.
 
+## 🪪 One account, one spelling
+
+Nextcloud accepts more than one name for the same account. The **user ID** always works, and so does a **mail address** that is verified on the account — that is how Nextcloud logs people in, without anything having to be switched on for it. Guest accounts often have a mail address *as* their user ID, and some servers are set up so that this is the only name their users ever type.
+
+Whichever one is typed, the login is the same account and reaches the same files. What the browser hands back afterwards is the name that was typed, not the ID behind it. In a browser that difference is invisible. Here it is not, because the login name is not a label:
+
+| What the login name decides | What a second spelling of the same account means |
+|---|---|
+| which stored password is used | one app password per server and login name, so one account occupies two of them |
+| what the WebDAV path says | `/remote.php/dav/files/<login name>` — two addresses for one folder |
+| which Windows login the drive runs under | two identities instead of one, out of the two a host has |
+
+The last one is the one you notice. Windows offers two logins per server and no more, so an account that is mounted twice under two spellings fills the server up by itself, and the next mount of that server — another folder, a share link — waits with **Waiting for a free connection slot**. See [[Server identities]] for what that limit is and how it is counted.
+
+Nothing about this is broken: both spellings have full access, and a mount set up under a mail address works. It is complexity that buys nothing, and it is avoidable — so NcDavTray avoids it.
+
+**After a browser login, NcDavTray asks the server which account just logged in** (`GET /ocs/v2.php/cloud/user`, which answers with the user ID) and settles the account on that ID. What happens then depends on what is already here:
+
+| Situation | What happens |
+|---|---|
+| Signed in as the user ID, account is new here | it is stored under the ID. Nothing to decide |
+| Signed in as a mail address, and the account is already here under its ID | the existing account is used, and the app password that was just created is withdrawn again — the one already stored works, and a second one would only be another entry under *Devices & sessions* |
+| Signed in as the user ID, and the account is already here under a mail address | the stored account moves to the ID, with the fresh app password, and the old one is withdrawn |
+
+The user field shows the result, so you can see which name the account ended up on. The third case is the only one that can be felt: the mounts of that account are mapped under the old name and have to be disconnected and connected again to come up under the new one. If a drive of that account is connected at that moment, NcDavTray asks first, because a program that has a file open on that drive loses it. With nothing connected the question would be noise and is not asked.
+
+> [!NOTE]
+> If the server does not answer with a user ID — an older release, the provisioning API switched off — the login name is kept as it came back. Nothing fails; the account is simply stored under the name that was used.
+
+The manual way below is unchanged by any of this: an app password is bound to the login name it was created with, so the name you enter there has to be the one you created it under. Use the **user ID** and it is the same name NcDavTray would have settled on anyway.
+
 ## ⌨️ Log in with user ID and app password
 
 The manual way: the user field and the password field appear, and you bring both.
@@ -112,7 +144,7 @@ The button beside the field is the way back. It reads **Encrypt** while there is
 
 **On this machine**, never in plain text — DPAPI in installed mode, AES-256-CBC with a passphrase-derived key in portable mode. [[Security and privacy]] has the details of both.
 
-**One password per server and login name.** An app password belongs to that pair, not to a mount. Two mounts of the same account — another subfolder, another drive letter — share one password: enter the two names and the window finds the password that is already there. That is also why the login is only ever asked for once per account.
+**One password per server and login name.** An app password belongs to that pair, not to a mount. Two mounts of the same account — another subfolder, another drive letter — share one password: enter the two names and the window finds the password that is already there. That is also why the login is only ever asked for once per account, and why the login name is settled on the user ID first — see [One account, one spelling](#-one-account-one-spelling).
 
 ## 🧹 Looking after your app passwords
 
