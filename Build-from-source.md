@@ -11,6 +11,7 @@ You do not need to build anything to use NcDavTray — a release archive is read
 - [How the build works](#-how-the-build-works)
 - [What the checks catch](#-what-the-checks-catch)
 - [Continuous integration](#-continuous-integration)
+- [How the updater is tested](#-how-the-updater-is-tested)
 - [Contributing](#-contributing)
 
 ## 📂 What is in the repository
@@ -125,6 +126,30 @@ Style is reported against the **source** file, because that is where the line ca
 The version guard exists for a concrete reason: once a release is out, an installation compares its own version against the latest release tag. A tag that disagreed with the version compiled into the script would make every installation report an update that never arrives.
 
 The project is [REUSE](https://reuse.software/)-compliant — every file carries its copyright and licence, checked in CI.
+
+## 🧪 How the updater is tested
+
+Nothing about a program is worse than an update mechanism that does not work. It is the one feature that runs on a machine nobody can look at, replaces the program while it is running, and has no second chance if it gets it wrong. So it is not shipped on the strength of a code review.
+
+Every change to it is exercised end to end against **real GitHub releases** before it reaches anyone — but not against this project's releases, because throwaway versions published here would be offered to every installation in the world. They go to a separate repository instead: [`ernolf/NcDavTray-test`](https://github.com/ernolf/NcDavTray-test). It holds no source, only releases.
+
+```mermaid
+flowchart LR
+    A["Build with the project URL<br>pointed at the test repository"] --> B["Package 2.0.0<br>installed by hand"]
+    A --> C["Package 2.0.1<br>published as a release"]
+    B --> D["Check for updates<br>→ Update now"]
+    C --> D
+    D --> E["2.0.1 running,<br>settings and mounts intact"]
+```
+
+That works because the address the update check uses is not written down anywhere of its own: it is derived from `$ProjectUrl` in `meta\`, the same value the About box links to. Changing that one line points a build at the test track, and there is no second address that could be forgotten. The two packages are otherwise ordinary builds, made the way a release is made — `make.cmd dist`, same targets, same archive.
+
+Both modes are tested separately. Installed and portable take different paths through the handover: the installed one stops the running instance and refreshes the icon the shortcuts use, the portable one rewrites its launchers in the folder it lives in.
+
+> [!NOTE]
+> The test repository is public only while a round is running, and private the rest of the time. If you find it and it is reachable, a test is in progress. Nothing in it is meant to be installed, and its version numbers mean nothing outside the test.
+
+This is also why some screenshots in [[Updates]] show a project link ending in `NcDavTray-test`: they were taken from a real update, on the track where a real update can be run twice.
 
 ## 🤝 Contributing
 

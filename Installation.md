@@ -72,9 +72,15 @@ flowchart TD
 
 **Option 1** copies the app to `%LOCALAPPDATA%\NcDavTray`, offers auto-start and shortcuts, and starts it. If a copy is already running it is stopped first and restarted afterwards, with your configuration untouched.
 
+<p>
+  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/installer-installed.png" alt="The installer after option 1 has finished" width="500">
+</p>
+
+Closing that message is the last thing the installer waits for.
+
 **Option 2** opens a folder picker. Picking the folder the installer is already in makes that folder the portable copy; picking any other folder creates a complete portable package below it.
 
-Then the tray icon appears, still without a mount. From here, continue with **[[Mounts]]**.
+Then the tray icon appears, still without a mount, and a balloon names the version that has started — it does that at every start, see [[Updates]]. From here, continue with **[[Mounts]]**.
 
 <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/tray-first-start.png" alt="The tray icon right after installing, with nothing configured yet" width="440">
 

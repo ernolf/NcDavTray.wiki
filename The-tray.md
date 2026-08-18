@@ -61,6 +61,8 @@ The shape matching the kind is deliberate: a duplicate of an account *is* an acc
 
 **Left-click** a mount icon for a balloon with server, drive, subpath and state. **Left-click the application icon** for the overview: one line per configured mount, disabled ones included. That overview is the reason the application icon is worth keeping — it is the only place that can answer *what is connected right now* regardless of what the mounts do with their own icons.
 
+One balloon comes without being clicked for: a moment after every start, naming the version that is running — see [[Updates]].
+
 ## 📋 The manager menu
 
 | Entry | Effect |
