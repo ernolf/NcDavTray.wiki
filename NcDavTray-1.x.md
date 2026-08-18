@@ -32,7 +32,7 @@ To run more than one drive you started more than one copy — typically one inst
 The tag is the documentation. Its README describes 1.x exactly as it shipped, and it is preserved byte for byte — this wiki describes 2.x.
 
 > [!NOTE]
-> The `main` branch also stands at 1.2.2. That is deliberate: anyone who lands on the project while running 1.x sees the documentation for the version they actually have.
+> The `main` branch stood at 1.2.2 until 2.0.0 was released, so that anyone landing on the project while running 1.x saw the documentation for the version they actually had. It now stands at 2.x. The 1.x documentation did not move — it is the README of the tag, where it always was.
 
 ## 📖 Which wiki pages apply to 1.x
 
@@ -46,7 +46,8 @@ Most of what this wiki explains is about Windows, not about the version of NcDav
 | [[Server identities]] | ✅ — the Windows limit is the same. 1.x simply has no built-in warning about it |
 | [[Security and privacy]] | ✅ for the mechanisms; 1.x stores the one account flat under `HKCU\Software\NcDavTray` rather than in an `Accounts` sub-key, and it never contacts GitHub |
 | [[Languages]] | ✅ — English is compiled in rather than shipped as a pack |
-| [[Mounts]], [[Share links]], [[The tray]], [[Updates]] | ❌ 2.x only |
+| [[Mounts]], [[Share links]], [[The tray]] | ❌ 2.x only |
+| [[Updates]] | ❌ 2.x only — 1.x neither checks for a release nor installs one, so the move to 2.x is the last upgrade you fetch by hand |
 | [[Installation]], [[Build from source]] | ❌ 2.x only |
 
 ## 🆘 Support
@@ -54,4 +55,4 @@ Most of what this wiki explains is about Windows, not about the version of NcDav
 Issues about 1.x are welcome on the [issue tracker](https://github.com/ernolf/NcDavTray/issues) — please say which version you are on.
 
 > [!IMPORTANT]
-> If the answer to a 1.x problem is a fix, that fix will land in 2.x. Upgrading is a normal update and takes your configuration with it, password included: see [[Upgrading|Differences between 1 and 2]].
+> If the answer to a 1.x problem is a fix, that fix will land in 2.x. Upgrading is a normal update and takes your configuration with it, password included: see [[Upgrading|Differences between 1 and 2]]. It is also the last one you fetch yourself — from 2.0.0 on, the About box installs a newer release.

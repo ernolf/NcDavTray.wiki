@@ -36,7 +36,7 @@ Windows keeps **one login per server identity**, and NcDavTray can present at mo
 | **[[File locking]]** | Where the lock comes from, why a sync folder does not produce one, and what `files_lock` adds |
 | **[[WebClient service]]** | The Windows WebDAV redirector: limits, timeouts, and the tuning tab |
 | **[[WebDAV cache]]** | What the redirector caches, how to watch it and how to clear it |
-| **[[Updates]]** | The update check, what it does and does not do, and how to update by hand |
+| **[[Updates]]** | The update check, installing a release from the About box, what it does not do, and how to update by hand |
 | **[[Security and privacy]]** | Where the password lives in each mode, and every host the app talks to |
 | **[[Languages]]** | Live language switching and how to add a language pack |
 | **[[Build from source]]** | The module tree, `make.cmd`, and how a release is assembled |

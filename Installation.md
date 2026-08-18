@@ -102,9 +102,9 @@ Nothing is written outside your user profile, and nothing needs an installer to 
 
 ## 🔄 Updating
 
-The About box can check whether a newer release exists, and it can do that automatically at startup if you switch it on. See **[[Updates]]** for what that check does and does not do.
+The About box can check whether a newer release exists — automatically at startup as well, if you switch that on — and it installs the release it found when you press **Update now** and confirm. See **[[Updates]]** for what it does and does not do.
 
-Updating itself is the installation you already know:
+By hand it is the installation you already know, which is what to do coming from 1.x or when you would rather unpack the archive yourself first:
 
 | | What to do |
 |---|---|

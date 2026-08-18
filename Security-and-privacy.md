@@ -1,7 +1,7 @@
 # 🛡️ Security and privacy
 
 > [!TIP]
-> **TL;DR** — Installed mode stores passwords as **DPAPI** blobs in your registry hive, readable only by your Windows account on that machine. Portable mode stores them in a file encrypted with **AES-256-CBC**, key derived with **PBKDF2** from a passphrase you choose. NcDavTray talks to your Nextcloud server and to nothing else — the only exception is the update check, which is off by default and asks GitHub.
+> **TL;DR** — Installed mode stores passwords as **DPAPI** blobs in your registry hive, readable only by your Windows account on that machine. Portable mode stores them in a file encrypted with **AES-256-CBC**, key derived with **PBKDF2** from a passphrase you choose. NcDavTray talks to your Nextcloud server and to nothing else — the only exception is GitHub: the update check, which is off by default, and the release archive when you install an update from the About box.
 
 - [Where the password lives](#-where-the-password-lives)
 - [Which hosts are contacted](#-which-hosts-are-contacted)
@@ -36,7 +36,12 @@ NcDavTray connects to **your Nextcloud server** for:
 - the server favicon and your avatar, used as the drive icon and in the interface,
 - the WebDAV operations that map and unmap the drive.
 
-And to **github.com** for exactly one thing: the [[update check|Updates]], when you press the button or switched on the startup check. It is off by default.
+And to **GitHub** for two things, both of them [[updates|Updates]]:
+
+- the **check**, at `api.github.com`, when you press the button or switched on the startup check. It is off by default,
+- the **release archive**, when you press *Update now* and confirm it. GitHub serves that download from its own file host, which is where the release link leads.
+
+Neither says anything about you: the check is the request a browser makes when you open the releases page, and the download is the file that page offers.
 
 > [!NOTE]
 > No telemetry, no analytics, no third-party services. The favicon and avatar come from your own server, not from a CDN.

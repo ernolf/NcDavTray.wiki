@@ -3,7 +3,7 @@
 NcDavTray 1.x was one drive per running instance. NcDavTray 2.x is one instance that holds as many drives as you like — and it can mount public share links, which 1.x could not do at all.
 
 > [!TIP]
-> **TL;DR** — In 1.x, "several drives" meant several copies of the program running side by side. In 2.x there is **one** program with a mount list. Public **share links** are new, the **browser login** that fetches the app password is new, the **update check** is new, and the whole project is now built and tested by CI. Your existing configuration is taken over automatically on first start — including the password.
+> **TL;DR** — In 1.x, "several drives" meant several copies of the program running side by side. In 2.x there is **one** program with a mount list. Public **share links** are new, the **browser login** that fetches the app password is new, the program can **check for a new release and install it itself**, and the whole project is now built and tested by CI. Your existing configuration is taken over automatically on first start — including the password.
 
 - [The one big change](#-the-one-big-change)
 - [Feature by feature](#-feature-by-feature)
@@ -46,6 +46,8 @@ In 2.x the settings dialog opens on a **Shares** tab holding a **list** of mount
 | Enable / disable a mount without deleting it | ❌ | ✅ |
 | Warning about the Windows two-identity limit | ❌ | ✅ — see [[Server identities]] |
 | Update check | ❌ | ✅, off by default — see [[Updates]] |
+| Installing that update from inside the program | ❌ — download and run the installer | ✅ — **Update now** in the About box |
+| A balloon naming the running version at every start | ❌ | ✅ |
 | Auto-reconnect and watchdog | ✅ | ✅ |
 | Subfolder mapping | ✅ | ✅ |
 | Explorer label and favicon icon | ✅ | ✅ |
@@ -71,6 +73,9 @@ Exactly like any other update, because the migration is automatic:
 | **Portable** | run `Installer.cmd` → **2** and point it at your existing portable folder |
 
 The installer is the only thing whose name changed: 1.x shipped `installNcDavTray.cmd`, 2.x ships `Installer.cmd`.
+
+> [!TIP]
+> This is the last upgrade you have to do by hand. From 2.0.0 on, the About box installs a newer release itself — see [[Updates]]. A 1.x copy has no update check that could offer anything, which is why this one is a download.
 
 > [!IMPORTANT]
 > If you ran several portable copies in 1.x to get several drives, upgrade **one** of them first, then add the other mounts to it from the Shares tab and retire the extra copies. Running three 2.x instances would work, but it is no longer what the program is for — and it makes the [[two-identity limit|Server identities]] harder to keep track of.

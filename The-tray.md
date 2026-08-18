@@ -72,7 +72,7 @@ One balloon comes without being clicked for: a moment after every start, naming 
 | **Add account…** | add a Nextcloud account |
 | **Settings** | open the settings window |
 | **Connect all** | connect every enabled mount; greyed out when nothing is configured |
-| **About** | version, project link, and the [[update check|Updates]] |
+| **About** | version, project link, the [[update check|Updates]] and the update itself |
 | **Exit** | unmap everything cleanly and quit |
 
 <p>
