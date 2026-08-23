@@ -193,8 +193,6 @@ Both modes are tested separately. Installed and portable take different paths th
 > [!NOTE]
 > The test repository is public only while a round is running, and private the rest of the time. If you find it and it is reachable, a test is in progress. Nothing in it is meant to be installed, and its version numbers mean nothing outside the test.
 
-This is also why some screenshots in [[Updates]] show a project link ending in `NcDavTray-test`: they were taken from a real update, on the track where a real update can be run twice.
-
 ## 🤝 Contributing
 
 - Branch from `main` and name the branch `<your-github-username>/<type>/<short-description>`, with `<type>` from the Conventional Commits vocabulary — someone with the handle `octocat` fixing the folder picker would use `octocat/fix/folder-picker`. Open the pull request against `main`.

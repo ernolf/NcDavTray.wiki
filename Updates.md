@@ -11,9 +11,6 @@ NcDavTray can tell you when a newer release exists, and install it for you when 
 - [Updating by hand](#-updating-by-hand)
 - [What it does not do](#-what-it-does-not-do)
 
-> [!NOTE]
-> The screenshots on this page were taken during a test round and show a project link ending in `NcDavTray-test`. That is a throwaway repository the updater is exercised against before a release goes out — see [[Build from source]] for what it is for. Your copy shows the real project link.
-
 ## 🔍 What the check does
 
 It asks the project page which release is the newest, and compares that release's version with the one running.
@@ -44,7 +41,7 @@ A balloon comes up a moment after NcDavTray has started and names the version th
 The About box has a checkbox: **Check for updates at startup**. It is off unless you switch it on, and it is remembered with the rest of your settings. With it on, that same balloon carries a second line whenever a newer release exists.
 
 <p>
-  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/update-balloon.png" alt="Balloon: version started, a newer version is available" width="385">
+  <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/update-balloon.png" alt="Balloon: version started, a newer version is available" width="380">
 </p>
 
 The check runs deliberately *behind* the mounts, never in front of them, because the answer is not something anyone is waiting for and the request takes as long as the server needs. It is one balloon and not two: a new balloon replaces the one before it, so a separate update message would take the version line off screen before it could be read.
