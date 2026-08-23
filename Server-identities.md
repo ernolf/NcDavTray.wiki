@@ -87,9 +87,6 @@ A mapping refused with 1219 is deliberately **not** reported as a failure. The m
 
 NcDavTray keeps it in the list, keeps polling, and connects it the moment one of the two identities is given up — by a disconnect, an exit, or another mount going offline. You do not have to come back and press anything.
 
-> [!NOTE]
-> NcDavTray does say something before that, but only when you **save** a mount, not while you are still editing it: if both places on the host are taken and the new mount cannot join either of them, it says so and asks whether to add it anyway. Adding it is usually the right answer — the entry stays in the list and connects on its own once a place frees up. A warning while the mount is still being edited would be the better place for it, and that is not built yet.
-
 ## 🧰 Working within the limit
 
 | Situation | What works |
