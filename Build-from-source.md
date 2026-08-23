@@ -8,6 +8,7 @@ You do not need to build anything to use NcDavTray — a release archive is read
 - [What is in the repository](#-what-is-in-the-repository)
 - [The targets](#-the-targets)
 - [The changelog](#-the-changelog)
+- [Making a release](#-making-a-release)
 - [How the build works](#-how-the-build-works)
 - [What the checks catch](#-what-the-checks-catch)
 - [Continuous integration](#-continuous-integration)
@@ -42,7 +43,9 @@ Everything goes through `make.cmd`, which hands over to `make.ps1`. `check` is t
 | `check` | build, then run the static checks over the result — **the default** |
 | `dist` | build, then pack `build\NcDavTray_v<version>.zip` |
 | `clean` | delete `build\` |
+| `version` | open the release branch for a new version and commit the bump into it — maintainer target |
 | `changelog` | draft the `CHANGELOG.md` section for the current version — needs git-cliff, see below |
+| `tag` | sign and push the release tag once the release is merged — maintainer target |
 | `i18n` | write `build\i18n-todo\`: per language the keys it is missing, with the English text as the value |
 | `i18n-merge` | read translated files from `-From <dir>` and write their values back into `i18n\` |
 | `i18n-normalize` | rewrite `i18n\` in canonical form, values unchanged |
@@ -69,6 +72,45 @@ winget install orhun.git-cliff
 What comes out is a draft, and it is meant to be edited before it is committed. Commit subjects are written for the people working on the program: they name modules, and they list every fix made along the way. A fix to code that did not exist in the last release fixed nothing anybody ever had, and belongs out of the section. What stays is what someone updating from the previous release can notice.
 
 The section is placed above the previous one, with its link reference; the header, the preamble and every hand-written section stay untouched, and a section that already exists is never written twice.
+
+## 🚀 Making a release
+
+`main` is protected, so a release arrives the same way every other change does: as a pull request. `version` and `tag` are the two ends of that, and neither of them can be run by accident — both refuse to start anywhere but on a clean `main`.
+
+```
+make.cmd version
+```
+Prompts for the new version, refuses anything that is not `X.Y.Z` greater than the latest tag, cuts `ernolf/release/X.Y.Z` and commits the bump of `meta\Version.ps1` into it.
+
+```
+make.cmd changelog
+```
+Drafts the `## [X.Y.Z]` section from the commits since the last tag. **Read it through and rewrite it for the people running the program** — see above. Then fold it into the bump commit, which is still unpushed, so the release stays one commit:
+
+```
+git add CHANGELOG.md
+```
+```
+git commit --amend --no-edit
+```
+```
+git push -u origin ernolf/release/X.Y.Z
+```
+
+Open the pull request, let the checks run, merge it. Then, back on `main`:
+
+```
+git pull
+```
+```
+make.cmd tag
+```
+Checks that `main` is what `origin` has, that the version is not tagged yet and that the changelog has its section, shows the commit it is about to freeze, and on confirmation signs `vX.Y.Z` and pushes it. It prints the link to draft the release from that tag.
+
+Publishing the release is the last step, and it is the one that matters to everyone else: `release.yml` rebuilds from the tag, verifies that it matches `meta\Version.ps1`, and attaches the archive — which is what every installation out there sees as an update.
+
+> [!IMPORTANT]
+> A tag is never moved. Everything that belongs in the release must be merged before `make.cmd tag` runs — if something is missing afterwards, it is a new version, not a corrected tag.
 
 ## ⚙️ How the build works
 
