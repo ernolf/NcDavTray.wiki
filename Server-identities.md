@@ -48,6 +48,8 @@ Two mounts ride on the same identity when **all four** of these match:
 3. the same kind (account or share),
 4. the same **login name** — which is not the same thing as the same target.
 
+The first one is the **host**, not the Nextcloud. Two installations under one domain — `cloud.example.com/work` and `cloud.example.com/private` — are two servers as far as Nextcloud is concerned and one server as far as Windows is concerned: they share the two places, and an account in each fills the host up.
+
 The fourth one is where it gets interesting, because the login name is not what you would guess from the mount:
 
 | Mount | Signs in as | With |
@@ -97,6 +99,7 @@ NcDavTray keeps it in the list, keeps polling, and connects it the moment one of
 | One password-protected share link plus any number without a password | fits, for the same reason — the protected one is a login of its own |
 | One account plus one password-protected share link | fits exactly — both places taken, nothing else on that host connects, password-free links included |
 | Two different accounts on one server | fits exactly — same situation |
+| One account in each of two installations on the same host | fits exactly — the two places are the host's, not the installation's |
 | Three or more logins that each carry a password | does not fit. Disable the ones you do not need right now, or reach the extra folders as subfolders of an account you already have |
 
 The most common way out is the last one: much of what looks like it needs a second account is reachable as a subfolder — including anything shared *with* you, which appears inside your own account rather than needing its own login.

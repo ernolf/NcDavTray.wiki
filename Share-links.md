@@ -25,13 +25,13 @@ The rest is the same as any other mount: a drive letter, optionally a subfolder 
 ```
 https://cloud.example.com/nextcloud/index.php/s/aBcDeF123456
         └──────┬───────┘ └───┬────┘         └──────┬──────┘
-             server      installation path        token
+              host        installation path        token
 ```
 
-Two things are read: the **server** and the **token**, which is the segment after `/s/`. Everything between them belongs to that server's own installation path and says nothing about where its WebDAV endpoint is, so it is discarded.
+Two things are read: the **server** and the **token**, which is the segment after `/s/`. Everything between them is the path the Nextcloud is installed under and stays with the host in the server field — all but a trailing `index.php`, which only appears on servers without pretty URLs and is no part of the installation path.
 
 > [!NOTE]
-> Only `https` on the standard port 443 is accepted. A mount's server field holds a host name and nothing else — no scheme, no port — so a link naming a different port cannot be expressed as a mount.
+> Only `https` on the standard port 443 is accepted. A mount's server field holds a host and an installation path — no scheme, no port — so a link naming a different port cannot be expressed as a mount.
 
 ## 🔒 Passwords
 

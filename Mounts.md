@@ -54,7 +54,7 @@ Below the list sit the settings that belong to the installation rather than to a
 
 | Field | Meaning |
 |---|---|
-| **Server** | host name only, e.g. `cloud.example.com` — no scheme, no port, always HTTPS |
+| **Server** | the host, e.g. `cloud.example.com`, and the installation path if the Nextcloud does not sit at the root of the domain, e.g. `cloud.example.com/nextcloud` — no scheme, no port, always HTTPS |
 | **User** *(account)* | your Nextcloud user ID — the browser login brings it back with the password |
 | **App password** *(account)* | fetched by the browser login, or created by hand under *Settings → Security → Devices & sessions*. See [[Accounts and app passwords]] |
 | **Token** *(share)* | taken from the pasted link automatically |

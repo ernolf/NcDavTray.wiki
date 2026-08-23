@@ -35,7 +35,7 @@ So the browser login is the convenient way and the safer way to make an app pass
 
 ## ➕ Adding an account
 
-*Add ▾ → Add account…* opens the window with one field filled in: the server. Enter the host name, without `https://` — the same form every server field in NcDavTray takes, see [[Mounts]].
+*Add ▾ → Add account…* opens the window with one field filled in: the server. Enter the host name, without `https://`, and append the installation path if the Nextcloud does not sit at the root of the domain — `cloud.example.com/nextcloud`. That is the same form every server field in NcDavTray takes, see [[Mounts]].
 
 <img src="https://raw.githubusercontent.com/wiki/ernolf/NcDavTray/images/dialog-add-account-empty.png" alt="The account window before the server has been entered" width="480">
 
