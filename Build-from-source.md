@@ -127,6 +127,8 @@ The version guard exists for a concrete reason: once a release is out, an instal
 
 The project is [REUSE](https://reuse.software/)-compliant — every file carries its copyright and licence, checked in CI.
 
+These two are the project's own. The other workflows under `.github/workflows/` come from upstream templates and are kept current by a bot — see [[Maintaining the repository]], which also covers the ruleset that requires these checks to pass.
+
 ## 🧪 How the updater is tested
 
 Nothing about a program is worse than an update mechanism that does not work. It is the one feature that runs on a machine nobody can look at, replaces the program while it is running, and has no second chance if it gets it wrong. So it is not shipped on the strength of a code review.

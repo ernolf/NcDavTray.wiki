@@ -36,6 +36,7 @@
 **Development**
 
 - [[Build from source]]
+- [[Maintaining the repository]]
 
 **Reference**
 

@@ -40,6 +40,7 @@ Windows keeps **one login per server identity**, and NcDavTray can present at mo
 | **[[Security and privacy]]** | Where the password lives in each mode, and every host the app talks to |
 | **[[Languages]]** | Live language switching and how to add a language pack |
 | **[[Build from source]]** | The module tree, `make.cmd`, and how a release is assembled |
+| **[[Maintaining the repository]]** | For maintainers: the managed CI workflows, the updater bot, and what protects `main` |
 | **[[Glossary]]** | Every term this wiki uses, from WebDAV and DPAPI to STA mode, in one sentence each |
 
 ## 🕰️ Coming from NcDavTray 1.x?
