@@ -108,4 +108,6 @@ If opening the file takes much longer than the table says, the transfer is not t
 
 **Raise the file size limit before you need it.** *Maximum file size* in [[WebClient service]] costs nothing to raise and turns a hard failure into a slow success.
 
+**Check what else is watching the drive.** A version control or cloud client that decorates folder icons asks its own questions about every folder you open, and on a drive each of those questions can become a request. See [[Shell extensions]].
+
 **Do not expect the cache to help.** It is a cache belonging to Windows, not a copy belonging to you. See [[WebDAV cache]].

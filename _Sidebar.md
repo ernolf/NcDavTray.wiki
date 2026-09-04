@@ -20,6 +20,7 @@
 
 - [[Troubleshooting]]
 - [[Speed and large files]]
+- [[Shell extensions]]
 - [[Diagnostics report]]
 
 **Windows internals**

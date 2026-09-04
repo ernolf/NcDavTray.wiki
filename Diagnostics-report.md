@@ -83,11 +83,12 @@ What the placeholders preserve is exactly what a diagnosis needs: whether two li
 | **WebClient registry parameters** | the tuning values, in hex and decimal: file size limit, the timeouts, the *server not found* cache lifetime |
 | **WebDAV cache / cache watcher** | whether the cache directory exists and is readable, and what the watcher reports about it |
 | **Mapped drives** | twice, once from `net use` and once from Windows itself, because the two disagree in interesting ways when something is wrong |
+| **Shell extensions** | which icon overlay handlers are registered and which of them Windows still loads, which context menu handlers are attached to folders and drives, and the TortoiseGit or TortoiseSVN settings that decide whether their scanner walks a mapped drive |
 | **Mapping / branding checks** | for every mount: the expected UNC path, what is actually mapped, whether they match, the Explorer label and the drive icon |
 | **System event log** | recent WebClient and MRxDAV entries, which is where the redirector says what it will not say anywhere else |
 | **Optional HTTP connectivity test** | if you agreed to it: status code and elapsed time of one request to your server |
 
-What the tuning values mean is on [[WebClient service]], and what the cache is on [[WebDAV cache]]. The mount list and the mapping checks are the part worth reading first. A mount whose expected UNC does not match what is mapped explains most cases of *the drive is there but wrong*, and one whose MountPoints2 key is missing explains most cases of *the label is gone*.
+What the tuning values mean is on [[WebClient service]], what the cache is on [[WebDAV cache]], and what the shell extension list is good for is on [[Shell extensions]]. The mount list and the mapping checks are the part worth reading first. A mount whose expected UNC does not match what is mapped explains most cases of *the drive is there but wrong*, and one whose MountPoints2 key is missing explains most cases of *the label is gone*.
 
 ## 🚫 What is never in it
 
