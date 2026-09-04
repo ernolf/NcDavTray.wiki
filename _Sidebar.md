@@ -20,7 +20,7 @@
 
 - [[Troubleshooting]]
 - [[Speed and large files]]
-- [[Shell extensions]]
+- [[Tortoise icon overlays]]
 - [[Diagnostics report]]
 
 **Windows internals**

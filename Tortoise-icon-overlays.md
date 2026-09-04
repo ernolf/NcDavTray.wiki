@@ -1,4 +1,4 @@
-# 🧩 Shell extensions
+# 🏷️ Tortoise icon overlays
 
 > [!TIP]
 > **TL;DR** — If you have TortoiseGit or TortoiseSVN installed, list your working copy folders under *Include paths* in its icon overlay settings. Otherwise its scanner walks your mapped drive as well, and every folder it looks at costs a request to your server.
