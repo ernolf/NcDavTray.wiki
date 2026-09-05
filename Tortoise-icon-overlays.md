@@ -29,3 +29,5 @@ The dialog writes to `HKCU\Software\TortoiseGit` and `HKCU\Software\TortoiseSVN`
 The [[Diagnostics report]] has a *Shell extensions* section: it lists what is registered on the machine and prints the include list, so you can see what the cache is allowed to touch.
 
 Other programs — cloud clients, backup tools, antivirus — register the same kind of add-on. They are usually cheap because they only answer about the folder on screen. Tortoise is called out here because its cache goes looking on its own.
+
+Explorer does something of the same shape without any add-on at all: rest the pointer on a folder and it lists everything underneath it to work out a size. That one is [[Explorer settings]].

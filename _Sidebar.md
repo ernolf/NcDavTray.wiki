@@ -20,6 +20,7 @@
 
 - [[Troubleshooting]]
 - [[Speed and large files]]
+- [[Explorer settings]]
 - [[Tortoise icon overlays]]
 - [[Diagnostics report]]
 
