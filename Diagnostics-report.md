@@ -89,7 +89,7 @@ What the placeholders preserve is exactly what a diagnosis needs: whether two li
 | **System event log** | recent WebClient and MRxDAV entries, which is where the redirector says what it will not say anywhere else |
 | **Optional HTTP connectivity test** | if you agreed to it: status code and elapsed time of one request to your server |
 
-What the tuning values mean is on [[WebClient service]], what the cache is on [[WebDAV cache]], what the shell extension list is good for is on [[Tortoise icon overlays]], and what the Explorer values cost on a mapped drive is on [[Explorer settings]]. The mount list and the mapping checks are the part worth reading first. A mount whose expected UNC does not match what is mapped explains most cases of *the drive is there but wrong*, and one whose MountPoints2 key is missing explains most cases of *the label is gone*.
+What the tuning values mean is on [[WebClient service]], what the cache is on [[WebDAV cache]], what the shell extension list is good for is on [[TortoiseGit]], and what the Explorer values cost on a mapped drive is on [[Explorer settings]]. The mount list and the mapping checks are the part worth reading first. A mount whose expected UNC does not match what is mapped explains most cases of *the drive is there but wrong*, and one whose MountPoints2 key is missing explains most cases of *the label is gone*.
 
 ## 🚫 What is never in it
 

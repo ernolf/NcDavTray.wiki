@@ -20,8 +20,6 @@
 
 - [[Troubleshooting]]
 - [[Speed and large files]]
-- [[Explorer settings]]
-- [[Tortoise icon overlays]]
 - [[Diagnostics report]]
 
 **Windows internals**
@@ -29,6 +27,8 @@
 - [[WebClient service]]
 - [[WebDAV cache]]
 - [[Windows Server]]
+- [[Explorer settings]]
+- [[TortoiseGit]]
 
 **Keeping it current**
 

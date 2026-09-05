@@ -1,4 +1,4 @@
-# 🏷️ Tortoise icon overlays
+# 🏷️ TortoiseGit
 
 > [!TIP]
 > **TL;DR** — If you have TortoiseGit or TortoiseSVN installed, list your working copy folders under *Include paths* in its icon overlay settings. The drive type boxes will not do it for you: they decide where badges are shown, not what the status cache scans, and it scans your mapped drive by default.

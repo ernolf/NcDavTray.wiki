@@ -56,4 +56,4 @@ This is background activity, not a stall — you are unlikely to see a window fr
 
 Whether it is worth turning off depends on where your server is. On a fast local network the walk finishes before you notice it. Over the internet, where a single listing takes a few hundred milliseconds, a hover of one second can occupy the drive for the next half minute. The way to see the difference is to turn the setting off and repeat the same browsing.
 
-See also [[Tortoise icon overlays]], which is the same kind of problem from a different program: something other than your window asking the drive questions about folders you are not looking at.
+See also [[TortoiseGit]], which is the same kind of problem from a different program: something other than your window asking the drive questions about folders you are not looking at.
