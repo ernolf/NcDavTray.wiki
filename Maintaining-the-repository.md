@@ -1,6 +1,6 @@
 # 🔧 Maintaining the repository
 
-[[Build from source]] covers the build: the sources, `make.cmd`, and what the checks look for. This page covers the rest of the repository — the CI workflows that are **not** written here, the bot that keeps them current, and the rules that make `main` unpushable. It is for maintainers; nothing on this page is needed to build, run or contribute to NcDavTray.
+[[Build from source]] covers the build: the sources, `make.cmd`, and what the checks look for. This page covers the rest of the repository — the CI workflows and how ncmake manages them, the bot that keeps them current, and the rules that make `main` unpushable. It is for maintainers; nothing on this page is needed to build, run or contribute to NcDavTray.
 
 - [What ncmake manages here](#-what-ncmake-manages-here)
 - [The lock file](#-the-lock-file)
@@ -17,15 +17,16 @@
 | `block-unconventional-commits.yml` | [`nextcloud/.github`](https://github.com/nextcloud/.github/tree/master/workflow-templates) | fails a pull request whose commit subjects are not [Conventional Commits](https://www.conventionalcommits.org/) |
 | `branch-cleanup.yml` | ncmake | deletes a merged pull request's head branch if it is still there |
 | `workflow-updater.yml` | ncmake | refreshes the managed workflows from upstream and opens a pull request |
-| `checks.yml` | — | **this project's own**, hand-written |
-| `release.yml` | — | **this project's own**, hand-written |
+| `reuse.yml` | [`nextcloud/.github`](https://github.com/nextcloud/.github/tree/master/workflow-templates) | checks that every file declares its copyright and licence |
+| `ncdavtray-checks.yml` | `.ncmake/workflows/` | **this project's own**: build and static checks, release archive builds |
+| `ncdavtray-release.yml` | `.ncmake/workflows/` | **this project's own**: rebuilds from the tag and attaches the archive to the release |
 
-The two at the bottom are listed as `unmanaged`: ncmake knows they exist and never touches them.
+The two at the bottom are written here, in `.ncmake/workflows/`, and installed into `.github/workflows/` like the templates, with the source `local`. Dependabot keeps their actions current in that folder, never in `.github/workflows/`; `make workflows-update` then carries the change over.
 
 Templates are installed as they are, with one rewrite: `runs-on: ubuntu-latest-low` becomes `ubuntu-latest`, because that runner label only exists inside the `nextcloud` organisation.
 
 > [!WARNING]
-> ncmake also ships a `release.yml` of its own, which builds a Nextcloud app tarball. Installing it would overwrite this project's release workflow — the one that rebuilds from the tag and attaches the archive. Never install `W=release` here.
+> ncmake also ships a `release.yml` of its own, which builds a Nextcloud app tarball. It has nothing to build here and would run next to `ncdavtray-release.yml` on every published release. Never install `W=release` here.
 
 ## 🔒 The lock file
 
@@ -86,7 +87,7 @@ make workflows-list
 make workflows-install W=branch-cleanup PR=1
 ```
 
-`dev-init` fetches the ncmake modules into `~/.cache/ncmake/`; nothing of ncmake lives in the repository except that bootstrap. `workflows-list` prints every available template with its state (`installed`, `modified`, `unmanaged`, or blank for available). `workflows-install` takes one name or several in quotes; `PR=1` branches, commits and opens the pull request, `COMMIT=1` stops after the commit, and without either it only writes the files.
+`dev-init` fetches the ncmake modules into `~/.cache/ncmake/`; no ncmake code lives in the repository except that bootstrap. `workflows-list` prints every available template with its state (`installed`, `modified`, `unmanaged`, or blank for available). `workflows-install` takes one name or several in quotes; `PR=1` branches, commits and opens the pull request, `COMMIT=1` stops after the commit, and without either it only writes the files.
 
 > [!NOTE]
 > The checkout is disposable. It exists for this one command and can be deleted afterwards — the bot needs nothing on any machine of yours.
@@ -100,7 +101,7 @@ make workflows-install W=branch-cleanup PR=1
 | Restrict deletions | `main` cannot be deleted |
 | Block force pushes | no rewriting of published history |
 | Require signed commits | every commit on `main` is verified |
-| Require status checks to pass | REUSE compliance · Build and static checks · Release archive builds · DCO · Block unconventional commits |
+| Require status checks to pass | reuse-compliance-check · Build and static checks · Release archive builds · DCO · Block unconventional commits |
 
 The status check rule is **strict**: a branch must be up to date with `main` before it can merge. The bypass list is empty, so this applies to the owner as well — every change, down to a typo in a comment, arrives as a pull request.
 

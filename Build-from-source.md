@@ -107,7 +107,7 @@ make.cmd tag
 ```
 Checks that `main` is what `origin` has, that the version is not tagged yet and that the changelog has its section, shows the commit it is about to freeze, and on confirmation signs `vX.Y.Z` and pushes it. It prints the link to draft the release from that tag.
 
-Publishing the release is the last step, and it is the one that matters to everyone else: `release.yml` rebuilds from the tag, verifies that it matches `meta\Version.ps1`, and attaches the archive — which is what every installation out there sees as an update.
+Publishing the release is the last step, and it is the one that matters to everyone else: `ncdavtray-release.yml` rebuilds from the tag, verifies that it matches `meta\Version.ps1`, and attaches the archive — which is what every installation out there sees as an update.
 
 > [!IMPORTANT]
 > A tag is never moved. Everything that belongs in the release must be merged before `make.cmd tag` runs — if something is missing afterwards, it is a new version, not a corrected tag.
@@ -162,8 +162,9 @@ Style is reported against the **source** file, because that is where the line ca
 
 | Workflow | Runs on | Jobs |
 |---|---|---|
-| `checks.yml` | every push and pull request | REUSE compliance (Linux), build and static checks (Windows), release archive builds (Windows) |
-| `release.yml` | a published release | rebuilds from the tag, verifies the tag matches `meta\Version.ps1`, packs the archive and attaches it to the release |
+| `reuse.yml` | every pull request | REUSE compliance (Linux) |
+| `ncdavtray-checks.yml` | every push and pull request | build and static checks (Windows), release archive builds (Windows) |
+| `ncdavtray-release.yml` | a published release | rebuilds from the tag, verifies the tag matches `meta\Version.ps1`, packs the archive and attaches it to the release |
 
 The version guard exists for a concrete reason: once a release is out, an installation compares its own version against the latest release tag. A tag that disagreed with the version compiled into the script would make every installation report an update that never arrives.
 
